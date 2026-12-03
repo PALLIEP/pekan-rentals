@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пекан — жильё на короткий срок</title>
+  <meta name="description" content="Каталог посуточной аренды жилья с заявками на бронирование">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a href="#catalog" class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></span>Пекан</a>
+      <nav id="nav" aria-label="Основное меню"></nav>
+      <button id="theme" type="button" class="button icon-button" aria-label="Светлая тема"></button>
+    </div>
+  </header>
+  <main id="main" class="wrap"><p class="empty">Загрузка каталога…</p></main>
+  <footer class="footer"><div class="wrap">Пекан <span>Посуточная аренда</span></div></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="button icon-button" aria-label="Закрыть" data-close>×</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <dialog id="dates-dialog" class="dates-dialog" aria-labelledby="dates-title">
+    <div class="dialog-head dates-heading">
+      <h2 id="dates-title">Даты поездки</h2>
+      <button type="button" class="button icon-button" data-calendar="close" aria-label="Закрыть календарь">×</button>
+    </div>
+    <div class="date-summary">
+      <button type="button" class="date-trigger" data-calendar="from"><span>Заезд</span><strong></strong></button>
+      <button type="button" class="date-trigger" data-calendar="to"><span>Выезд</span><strong></strong></button>
+    </div>
+    <div class="calendar">
+      <div class="calendar-nav">
+        <button type="button" class="button icon-button" data-calendar="prev" aria-label="Предыдущий месяц">‹</button>
+        <button type="button" class="button icon-button" data-calendar="next" aria-label="Следующий месяц">›</button>
+      </div>
+      <div class="calendar-months"></div>
+    </div>
+    <div class="calendar-footer">
+      <p class="calendar-message" aria-live="polite"></p>
+      <button type="button" class="button" data-calendar="clear">Очистить</button>
+      <button type="button" class="button primary" data-calendar="apply" disabled>Выбрать даты</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
